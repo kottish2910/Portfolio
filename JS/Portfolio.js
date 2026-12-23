@@ -30,7 +30,7 @@ function headerShadow() {
 
 /* ----- TYPING EFFECT ----- */
 var typingEffect = new Typed(".typedText", {
-  strings: ["Data Analyst", "Business Analyst"],
+  strings: ["Data Analyst", "Business Analyst", "ERP Support"],
   loop: true,
   typeSpeed: 100,
   backSpeed: 80,
@@ -117,8 +117,8 @@ function sendMail() {
 }
 function downloadCV() {
   const link = document.createElement("a");
-  link.href = "assets/Kottishwaran - Data analyst .pdf"; // URL to your CV file
-  link.setAttribute("download", "Kottishwaran - Data analyst .pdf"); // Set the download attribute to the desired file name
+  link.href = "ASSETS/Kottishwaran_Arjunan_Resume.pdf"; // URL to your CV file
+  link.setAttribute("download", "Kottishwaran_Arjunan_Resume.pdf"); // Set the download attribute to the desired file name
   link.style.display = "none"; // Hide the link element
   document.body.appendChild(link); // Append the link to the body
   link.click(); // Simulate a click on the link
@@ -185,3 +185,16 @@ function toggleSection(sectionType) {
   }
 }
 
+
+// Open an email draft without sending it automatically.
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = encodeURIComponent("Portfolio inquiry from " + data.get("name"));
+    const body = encodeURIComponent("Name: " + data.get("name") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message"));
+    window.location.href = "mailto:kottishwaran861@gmail.com?subject=" + subject + "&body=" + body;
+  });
+});
